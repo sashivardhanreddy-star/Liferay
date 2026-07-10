@@ -1,0 +1,786 @@
+!SESSION 2026-07-08 08:44:54.474 -----------------------------------------------
+eclipse.buildId=4.0.0.202604091952
+java.version=21.0.10
+java.vendor=Eclipse Adoptium
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=en_IN
+Framework arguments:  -product com.liferay.ide.studio.ui.product
+Command-line arguments:  -os win32 -ws win32 -arch x86_64 -product com.liferay.ide.studio.ui.product -data C:\Users\2505374\NewWorkSpace\Sashi
+
+!ENTRY bndtools.builder 4 0 2026-07-08 08:44:56.064
+!MESSAGE FrameworkEvent ERROR
+!STACK 0
+org.osgi.framework.BundleException: Could not resolve module: bndtools.builder [16]
+  Unresolved requirement: Import-Package: org.bndtools.core.ui.icons; version="[1.0.0,2.0.0)"
+    -> Export-Package: org.bndtools.core.ui.icons; bundle-symbolic-name="bndtools.core"; bundle-version="7.0.0.202310060912"; version="1.0.0"; uses:="org.eclipse.jface.resource,org.eclipse.swt.graphics"
+       bndtools.core [17]
+  Unresolved requirement: Import-Package: bndtools.central; version="[1.0.0,2.0.0)"
+    -> Export-Package: bndtools.central; bundle-symbolic-name="bndtools.core"; bundle-version="7.0.0.202310060912"; version="1.0.0"; uses:="aQute.bnd.annotation.plugin,aQute.bnd.build,aQute.bnd.exceptions,aQute.bnd.osgi,aQute.bnd.osgi.repository,aQute.bnd.osgi.resource,aQute.bnd.service,aQute.bnd.service.clipboard,aQute.bnd.service.progress,aQute.service.reporter,org.bndtools.api,org.eclipse.core.resources,org.eclipse.core.runtime,org.eclipse.jdt.core,org.eclipse.jface.viewers,org.eclipse.swt.widgets,org.osgi.framework,org.osgi.util.function,org.osgi.util.promise,org.osgi.util.tracker"
+  Unresolved requirement: Import-Package: bndtools.preferences; version="[3.0.0,4.0.0)"
+    -> Export-Package: bndtools.preferences; bundle-symbolic-name="bndtools.core"; bundle-version="7.0.0.202310060912"; version="3.0.0"; uses:="org.bndtools.api,org.bndtools.headless.build.manager.api,org.bndtools.versioncontrol.ignores.manager.api,org.eclipse.jdt.core,org.eclipse.jface.preference,org.eclipse.jface.util"
+  Unresolved requirement: Import-Package: org.bndtools.build.api; version="[1.4.0,2.0.0)"
+    -> Export-Package: org.bndtools.build.api; bundle-symbolic-name="bndtools.core"; bundle-version="7.0.0.202310060912"; version="1.4.0"; uses:="aQute.bnd.build,aQute.bnd.osgi,aQute.service.reporter,org.eclipse.core.resources,org.eclipse.core.runtime,org.eclipse.jdt.core,org.eclipse.jdt.core.dom,org.eclipse.jface.text.contentassist,org.eclipse.ui"
+  Bundle was not resolved because of a uses constraint violation.
+  org.apache.felix.resolver.reason.ReasonException: Uses constraint violation. Unable to resolve resource bndtools.builder [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="bndtools.builder"; singleton:="true"] because it is exposed to package 'aQute.service.reporter' from resources aQute.libg [osgi.identity; type="osgi.bundle"; version:Version="7.1.0.202411251545"; osgi.identity="aQute.libg"] and biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.1.0.202411251545"; osgi.identity="biz.aQute.bndlib"] via two dependency chains.
+
+Chain 1:
+  bndtools.builder [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="bndtools.builder"; singleton:="true"]
+    import: (&(osgi.wiring.package=aQute.service.reporter)(&(version>=1.2.0)(!(version>=2.0.0))))
+     |
+    export: osgi.wiring.package: aQute.service.reporter
+  aQute.libg [osgi.identity; type="osgi.bundle"; version:Version="7.1.0.202411251545"; osgi.identity="aQute.libg"]
+
+Chain 2:
+  bndtools.builder [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="bndtools.builder"; singleton:="true"]
+    import: (&(osgi.wiring.package=aQute.bnd.build)(&(version>=4.5.0)(!(version>=5.0.0))))
+     |
+    export: osgi.wiring.package: aQute.bnd.build; uses:=aQute.service.reporter
+    export: osgi.wiring.package=aQute.service.reporter
+  biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.1.0.202411251545"; osgi.identity="biz.aQute.bndlib"]
+	at org.eclipse.osgi.container.Module.start(Module.java:495)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel$2.run(ModuleContainer.java:2110)
+	at org.eclipse.osgi.internal.framework.EquinoxContainerAdaptor$1$1.execute(EquinoxContainerAdaptor.java:146)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.incStartLevel(ModuleContainer.java:2101)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.incStartLevel(ModuleContainer.java:2041)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.doContainerStartLevel(ModuleContainer.java:2003)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.dispatchEvent(ModuleContainer.java:1915)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.dispatchEvent(ModuleContainer.java:1)
+	at org.eclipse.osgi.framework.eventmgr.EventManager.dispatchEvent(EventManager.java:230)
+	at org.eclipse.osgi.framework.eventmgr.EventManager$EventThread.run(EventManager.java:341)
+
+!ENTRY bndtools.core 4 0 2026-07-08 08:44:56.143
+!MESSAGE FrameworkEvent ERROR
+!STACK 0
+org.osgi.framework.BundleException: Could not resolve module: bndtools.core [17]
+  Bundle was not resolved because of a uses constraint violation.
+  org.apache.felix.resolver.reason.ReasonException: Uses constraint violation. Unable to resolve resource bndtools.core [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="bndtools.core"; singleton:="true"] because it is exposed to package 'aQute.bnd.build' from resources biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.1.0.202411251545"; osgi.identity="biz.aQute.bndlib"] and biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="biz.aQute.bndlib"] via two dependency chains.
+
+Chain 1:
+  bndtools.core [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="bndtools.core"; singleton:="true"]
+    import: (&(osgi.wiring.package=aQute.bnd.build)(&(version>=4.5.0)(!(version>=5.0.0))))
+     |
+    export: osgi.wiring.package: aQute.bnd.build
+  biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.1.0.202411251545"; osgi.identity="biz.aQute.bndlib"]
+
+Chain 2:
+  bndtools.core [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="bndtools.core"; singleton:="true"]
+    import: (&(osgi.wiring.package=aQute.bnd.deployer.repository)(&(version>=5.0.0)(!(version>=6.0.0))))
+     |
+    export: osgi.wiring.package=aQute.bnd.deployer.repository; uses:=aQute.bnd.service
+  biz.aQute.repository [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="biz.aQute.repository"]
+    import: (&(osgi.wiring.package=aQute.bnd.service)(&(version>=4.8.0)(!(version>=5.0.0))))
+     |
+    export: osgi.wiring.package: aQute.bnd.service; uses:=aQute.bnd.build
+    export: osgi.wiring.package=aQute.bnd.build
+  biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="biz.aQute.bndlib"]
+	at org.eclipse.osgi.container.Module.start(Module.java:495)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel$2.run(ModuleContainer.java:2110)
+	at org.eclipse.osgi.internal.framework.EquinoxContainerAdaptor$1$1.execute(EquinoxContainerAdaptor.java:146)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.incStartLevel(ModuleContainer.java:2101)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.incStartLevel(ModuleContainer.java:2041)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.doContainerStartLevel(ModuleContainer.java:2003)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.dispatchEvent(ModuleContainer.java:1915)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.dispatchEvent(ModuleContainer.java:1)
+	at org.eclipse.osgi.framework.eventmgr.EventManager.dispatchEvent(EventManager.java:230)
+	at org.eclipse.osgi.framework.eventmgr.EventManager$EventThread.run(EventManager.java:341)
+
+!ENTRY bndtools.core.services 4 0 2026-07-08 08:44:56.384
+!MESSAGE FrameworkEvent ERROR
+!STACK 0
+org.osgi.framework.BundleException: Could not resolve module: bndtools.core.services [18]
+  Unresolved requirement: Import-Package: bndtools.preferences; version="[3.0.0,4.0.0)"
+    -> Export-Package: bndtools.preferences; bundle-symbolic-name="bndtools.core"; bundle-version="7.0.0.202310060912"; version="3.0.0"; uses:="org.bndtools.api,org.bndtools.headless.build.manager.api,org.bndtools.versioncontrol.ignores.manager.api,org.eclipse.jdt.core,org.eclipse.jface.preference,org.eclipse.jface.util"
+       bndtools.core [17]
+  Unresolved requirement: Import-Package: org.bndtools.core.ui.icons; version="[1.0.0,2.0.0)"
+    -> Export-Package: org.bndtools.core.ui.icons; bundle-symbolic-name="bndtools.core"; bundle-version="7.0.0.202310060912"; version="1.0.0"; uses:="org.eclipse.jface.resource,org.eclipse.swt.graphics"
+  Unresolved requirement: Import-Package: bndtools.central; version="[1.0.0,2.0.0)"
+    -> Export-Package: bndtools.central; bundle-symbolic-name="bndtools.core"; bundle-version="7.0.0.202310060912"; version="1.0.0"; uses:="aQute.bnd.annotation.plugin,aQute.bnd.build,aQute.bnd.exceptions,aQute.bnd.osgi,aQute.bnd.osgi.repository,aQute.bnd.osgi.resource,aQute.bnd.service,aQute.bnd.service.clipboard,aQute.bnd.service.progress,aQute.service.reporter,org.bndtools.api,org.eclipse.core.resources,org.eclipse.core.runtime,org.eclipse.jdt.core,org.eclipse.jface.viewers,org.eclipse.swt.widgets,org.osgi.framework,org.osgi.util.function,org.osgi.util.promise,org.osgi.util.tracker"
+  Bundle was not resolved because of a uses constraint violation.
+  org.apache.felix.resolver.reason.ReasonException: Uses constraint violation. Unable to resolve resource bndtools.core.services [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="bndtools.core.services"; singleton:="true"] because it is exposed to package 'aQute.service.reporter' from resources aQute.libg [osgi.identity; type="osgi.bundle"; version:Version="7.1.0.202411251545"; osgi.identity="aQute.libg"] and biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.1.0.202411251545"; osgi.identity="biz.aQute.bndlib"] via two dependency chains.
+
+Chain 1:
+  bndtools.core.services [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="bndtools.core.services"; singleton:="true"]
+    import: (&(osgi.wiring.package=aQute.service.reporter)(&(version>=1.2.0)(!(version>=2.0.0))))
+     |
+    export: osgi.wiring.package: aQute.service.reporter
+  aQute.libg [osgi.identity; type="osgi.bundle"; version:Version="7.1.0.202411251545"; osgi.identity="aQute.libg"]
+
+Chain 2:
+  bndtools.core.services [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="bndtools.core.services"; singleton:="true"]
+    import: (&(osgi.wiring.package=aQute.bnd.build)(&(version>=4.5.0)(!(version>=5.0.0))))
+     |
+    export: osgi.wiring.package: aQute.bnd.build; uses:=aQute.service.reporter
+    export: osgi.wiring.package=aQute.service.reporter
+  biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.1.0.202411251545"; osgi.identity="biz.aQute.bndlib"]
+	at org.eclipse.osgi.container.Module.start(Module.java:495)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel$2.run(ModuleContainer.java:2110)
+	at org.eclipse.osgi.internal.framework.EquinoxContainerAdaptor$1$1.execute(EquinoxContainerAdaptor.java:146)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.incStartLevel(ModuleContainer.java:2101)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.incStartLevel(ModuleContainer.java:2041)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.doContainerStartLevel(ModuleContainer.java:2003)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.dispatchEvent(ModuleContainer.java:1915)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.dispatchEvent(ModuleContainer.java:1)
+	at org.eclipse.osgi.framework.eventmgr.EventManager.dispatchEvent(EventManager.java:230)
+	at org.eclipse.osgi.framework.eventmgr.EventManager$EventThread.run(EventManager.java:341)
+
+!ENTRY bndtools.release 4 0 2026-07-08 08:44:56.606
+!MESSAGE FrameworkEvent ERROR
+!STACK 0
+org.osgi.framework.BundleException: Could not resolve module: bndtools.release [20]
+  Unresolved requirement: Import-Package: bndtools.central; version="[1.0.0,2.0.0)"
+    -> Export-Package: bndtools.central; bundle-symbolic-name="bndtools.core"; bundle-version="7.0.0.202310060912"; version="1.0.0"; uses:="aQute.bnd.annotation.plugin,aQute.bnd.build,aQute.bnd.exceptions,aQute.bnd.osgi,aQute.bnd.osgi.repository,aQute.bnd.osgi.resource,aQute.bnd.service,aQute.bnd.service.clipboard,aQute.bnd.service.progress,aQute.service.reporter,org.bndtools.api,org.eclipse.core.resources,org.eclipse.core.runtime,org.eclipse.jdt.core,org.eclipse.jface.viewers,org.eclipse.swt.widgets,org.osgi.framework,org.osgi.util.function,org.osgi.util.promise,org.osgi.util.tracker"
+       bndtools.core [17]
+  Bundle was not resolved because of a uses constraint violation.
+  org.apache.felix.resolver.reason.ReasonException: Uses constraint violation. Unable to resolve resource bndtools.release [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="bndtools.release"; singleton:="true"] because it is exposed to package 'aQute.service.reporter' from resources aQute.libg [osgi.identity; type="osgi.bundle"; version:Version="7.1.0.202411251545"; osgi.identity="aQute.libg"] and biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.1.0.202411251545"; osgi.identity="biz.aQute.bndlib"] via two dependency chains.
+
+Chain 1:
+  bndtools.release [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="bndtools.release"; singleton:="true"]
+    import: (&(osgi.wiring.package=aQute.service.reporter)(&(version>=1.2.0)(!(version>=2.0.0))))
+     |
+    export: osgi.wiring.package: aQute.service.reporter
+  aQute.libg [osgi.identity; type="osgi.bundle"; version:Version="7.1.0.202411251545"; osgi.identity="aQute.libg"]
+
+Chain 2:
+  bndtools.release [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="bndtools.release"; singleton:="true"]
+    import: (&(osgi.wiring.package=aQute.bnd.build)(&(version>=4.5.0)(!(version>=5.0.0))))
+     |
+    export: osgi.wiring.package: aQute.bnd.build; uses:=aQute.service.reporter
+    export: osgi.wiring.package=aQute.service.reporter
+  biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.1.0.202411251545"; osgi.identity="biz.aQute.bndlib"]
+	at org.eclipse.osgi.container.Module.start(Module.java:495)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel$2.run(ModuleContainer.java:2110)
+	at org.eclipse.osgi.internal.framework.EquinoxContainerAdaptor$1$1.execute(EquinoxContainerAdaptor.java:146)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.incStartLevel(ModuleContainer.java:2101)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.incStartLevel(ModuleContainer.java:2041)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.doContainerStartLevel(ModuleContainer.java:2003)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.dispatchEvent(ModuleContainer.java:1915)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.dispatchEvent(ModuleContainer.java:1)
+	at org.eclipse.osgi.framework.eventmgr.EventManager.dispatchEvent(EventManager.java:230)
+	at org.eclipse.osgi.framework.eventmgr.EventManager$EventThread.run(EventManager.java:341)
+
+!ENTRY org.bndtools.launch 4 0 2026-07-08 08:44:56.812
+!MESSAGE FrameworkEvent ERROR
+!STACK 0
+org.osgi.framework.BundleException: Could not resolve module: org.bndtools.launch [153]
+  Unresolved requirement: Import-Package: org.bndtools.core.ui; version="[3.0.0,4.0.0)"
+    -> Export-Package: org.bndtools.core.ui; bundle-symbolic-name="bndtools.core"; bundle-version="7.0.0.202310060912"; version="3.0.0"; uses:="aQute.bnd.build,aQute.bnd.build.model,org.eclipse.core.runtime,org.eclipse.jface.resource,org.eclipse.jface.viewers,org.eclipse.jface.wizard,org.eclipse.swt.graphics,org.eclipse.ui,org.eclipse.ui.forms.editor,org.eclipse.ui.texteditor"
+       bndtools.core [17]
+  Unresolved requirement: Import-Package: bndtools.central; version="[1.0.0,2.0.0)"
+    -> Export-Package: bndtools.central; bundle-symbolic-name="bndtools.core"; bundle-version="7.0.0.202310060912"; version="1.0.0"; uses:="aQute.bnd.annotation.plugin,aQute.bnd.build,aQute.bnd.exceptions,aQute.bnd.osgi,aQute.bnd.osgi.repository,aQute.bnd.osgi.resource,aQute.bnd.service,aQute.bnd.service.clipboard,aQute.bnd.service.progress,aQute.service.reporter,org.bndtools.api,org.eclipse.core.resources,org.eclipse.core.runtime,org.eclipse.jdt.core,org.eclipse.jface.viewers,org.eclipse.swt.widgets,org.osgi.framework,org.osgi.util.function,org.osgi.util.promise,org.osgi.util.tracker"
+  Unresolved requirement: Import-Package: org.bndtools.core.ui.icons; version="[1.0.0,2.0.0)"
+    -> Export-Package: org.bndtools.core.ui.icons; bundle-symbolic-name="bndtools.core"; bundle-version="7.0.0.202310060912"; version="1.0.0"; uses:="org.eclipse.jface.resource,org.eclipse.swt.graphics"
+  Unresolved requirement: Import-Package: bndtools.launch.util; version="[2.0.0,3.0.0)"
+    -> Export-Package: bndtools.launch.util; bundle-symbolic-name="bndtools.core"; bundle-version="7.0.0.202310060912"; version="2.0.0"; uses:="aQute.bnd.build,org.bndtools.api,org.eclipse.core.resources,org.eclipse.core.runtime,org.eclipse.debug.core"
+  Unresolved requirement: Import-Package: bndtools.utils; version="[1.0.0,2.0.0)"
+    -> Export-Package: bndtools.utils; bundle-symbolic-name="bndtools.core"; bundle-version="7.0.0.202310060912"; version="1.0.0"; uses:="org.eclipse.core.resources,org.eclipse.core.runtime,org.eclipse.jdt.core,org.eclipse.jface.dialogs,org.eclipse.jface.fieldassist,org.eclipse.jface.operation,org.eclipse.jface.viewers,org.eclipse.swt.dnd,org.eclipse.swt.graphics,org.eclipse.swt.widgets,org.eclipse.ui,org.eclipse.ui.forms,org.eclipse.ui.forms.events,org.osgi.framework,org.osgi.util.function"
+  Unresolved requirement: Import-Package: org.bndtools.build.api; version="[1.4.0,1.5.0)"
+    -> Export-Package: org.bndtools.build.api; bundle-symbolic-name="bndtools.core"; bundle-version="7.0.0.202310060912"; version="1.4.0"; uses:="aQute.bnd.build,aQute.bnd.osgi,aQute.service.reporter,org.eclipse.core.resources,org.eclipse.core.runtime,org.eclipse.jdt.core,org.eclipse.jdt.core.dom,org.eclipse.jface.text.contentassist,org.eclipse.ui"
+  Unresolved requirement: Import-Package: bndtools.preferences; version="[3.0.0,4.0.0)"
+    -> Export-Package: bndtools.preferences; bundle-symbolic-name="bndtools.core"; bundle-version="7.0.0.202310060912"; version="3.0.0"; uses:="org.bndtools.api,org.bndtools.headless.build.manager.api,org.bndtools.versioncontrol.ignores.manager.api,org.eclipse.jdt.core,org.eclipse.jface.preference,org.eclipse.jface.util"
+  Unresolved requirement: Import-Package: bndtools; version="[1.0.0,2.0.0)"
+    -> Export-Package: bndtools; bundle-symbolic-name="bndtools.core"; bundle-version="7.0.0.202310060912"; version="1.0.0"; uses:="aQute.bnd.osgi,aQute.bnd.version,org.bndtools.api,org.bndtools.headless.build.manager.api,org.bndtools.versioncontrol.ignores.manager.api,org.eclipse.core.commands,org.eclipse.jface.action,org.eclipse.jface.resource,org.eclipse.ui.actions,org.eclipse.ui.plugin,org.osgi.framework,org.osgi.service.url,org.osgi.util.tracker"
+  Bundle was not resolved because of a uses constraint violation.
+  org.apache.felix.resolver.reason.ReasonException: Uses constraint violation. Unable to resolve resource org.bndtools.launch [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="org.bndtools.launch"; singleton:="true"] because it is exposed to package 'aQute.bnd.build' from resources biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.1.0.202411251545"; osgi.identity="biz.aQute.bndlib"] and biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="biz.aQute.bndlib"] via two dependency chains.
+
+Chain 1:
+  org.bndtools.launch [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="org.bndtools.launch"; singleton:="true"]
+    import: (&(osgi.wiring.package=aQute.bnd.build)(&(version>=4.5.0)(!(version>=5.0.0))))
+     |
+    export: osgi.wiring.package: aQute.bnd.build
+  biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.1.0.202411251545"; osgi.identity="biz.aQute.bndlib"]
+
+Chain 2:
+  org.bndtools.launch [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="org.bndtools.launch"; singleton:="true"]
+    import: (&(osgi.wiring.package=biz.aQute.resolve)(&(version>=9.0.0)(!(version>=10.0.0))))
+     |
+    export: osgi.wiring.package=biz.aQute.resolve; uses:=aQute.bnd.build
+  biz.aQute.resolve [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="biz.aQute.resolve"]
+    import: (&(osgi.wiring.package=aQute.bnd.build)(&(version>=4.5.0)(!(version>=5.0.0))))
+     |
+    export: osgi.wiring.package: aQute.bnd.build
+  biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="biz.aQute.bndlib"]
+	at org.eclipse.osgi.container.Module.start(Module.java:495)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel$2.run(ModuleContainer.java:2110)
+	at org.eclipse.osgi.internal.framework.EquinoxContainerAdaptor$1$1.execute(EquinoxContainerAdaptor.java:146)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.incStartLevel(ModuleContainer.java:2101)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.incStartLevel(ModuleContainer.java:2041)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.doContainerStartLevel(ModuleContainer.java:2003)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.dispatchEvent(ModuleContainer.java:1915)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.dispatchEvent(ModuleContainer.java:1)
+	at org.eclipse.osgi.framework.eventmgr.EventManager.dispatchEvent(EventManager.java:230)
+	at org.eclipse.osgi.framework.eventmgr.EventManager$EventThread.run(EventManager.java:341)
+
+!ENTRY org.bndtools.remoteinstall 4 0 2026-07-08 08:44:56.843
+!MESSAGE FrameworkEvent ERROR
+!STACK 0
+org.osgi.framework.BundleException: Could not resolve module: org.bndtools.remoteinstall [154]
+  Unresolved requirement: Import-Package: bndtools; version="[1.0.0,2.0.0)"
+    -> Export-Package: bndtools; bundle-symbolic-name="bndtools.core"; bundle-version="7.0.0.202310060912"; version="1.0.0"; uses:="aQute.bnd.osgi,aQute.bnd.version,org.bndtools.api,org.bndtools.headless.build.manager.api,org.bndtools.versioncontrol.ignores.manager.api,org.eclipse.core.commands,org.eclipse.jface.action,org.eclipse.jface.resource,org.eclipse.ui.actions,org.eclipse.ui.plugin,org.osgi.framework,org.osgi.service.url,org.osgi.util.tracker"
+       bndtools.core [17]
+  Bundle was not resolved because of a uses constraint violation.
+  org.apache.felix.resolver.reason.ReasonException: Uses constraint violation. Unable to resolve resource bndtools.core [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="bndtools.core"; singleton:="true"] because it is exposed to package 'aQute.bnd.build' from resources biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.1.0.202411251545"; osgi.identity="biz.aQute.bndlib"] and biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="biz.aQute.bndlib"] via two dependency chains.
+
+Chain 1:
+  bndtools.core [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="bndtools.core"; singleton:="true"]
+    import: (&(osgi.wiring.package=aQute.bnd.build)(&(version>=4.5.0)(!(version>=5.0.0))))
+     |
+    export: osgi.wiring.package: aQute.bnd.build
+  biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.1.0.202411251545"; osgi.identity="biz.aQute.bndlib"]
+
+Chain 2:
+  bndtools.core [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="bndtools.core"; singleton:="true"]
+    import: (&(osgi.wiring.package=aQute.bnd.deployer.repository)(&(version>=5.0.0)(!(version>=6.0.0))))
+     |
+    export: osgi.wiring.package=aQute.bnd.deployer.repository; uses:=aQute.bnd.service
+  biz.aQute.repository [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="biz.aQute.repository"]
+    import: (&(osgi.wiring.package=aQute.bnd.service)(&(version>=4.8.0)(!(version>=5.0.0))))
+     |
+    export: osgi.wiring.package: aQute.bnd.service; uses:=aQute.bnd.build
+    export: osgi.wiring.package=aQute.bnd.build
+  biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="biz.aQute.bndlib"]
+	at org.eclipse.osgi.container.Module.start(Module.java:495)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel$2.run(ModuleContainer.java:2110)
+	at org.eclipse.osgi.internal.framework.EquinoxContainerAdaptor$1$1.execute(EquinoxContainerAdaptor.java:146)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.incStartLevel(ModuleContainer.java:2101)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.incStartLevel(ModuleContainer.java:2041)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.doContainerStartLevel(ModuleContainer.java:2003)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.dispatchEvent(ModuleContainer.java:1915)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.dispatchEvent(ModuleContainer.java:1)
+	at org.eclipse.osgi.framework.eventmgr.EventManager.dispatchEvent(EventManager.java:230)
+	at org.eclipse.osgi.framework.eventmgr.EventManager$EventThread.run(EventManager.java:341)
+
+!ENTRY org.bndtools.templating.gitrepo 4 0 2026-07-08 08:44:57.001
+!MESSAGE FrameworkEvent ERROR
+!STACK 0
+org.osgi.framework.BundleException: Could not resolve module: org.bndtools.templating.gitrepo [157]
+  Unresolved requirement: Import-Package: bndtools.central; version="[1.0.0,2.0.0)"
+    -> Export-Package: bndtools.central; bundle-symbolic-name="bndtools.core"; bundle-version="7.0.0.202310060912"; version="1.0.0"; uses:="aQute.bnd.annotation.plugin,aQute.bnd.build,aQute.bnd.exceptions,aQute.bnd.osgi,aQute.bnd.osgi.repository,aQute.bnd.osgi.resource,aQute.bnd.service,aQute.bnd.service.clipboard,aQute.bnd.service.progress,aQute.service.reporter,org.bndtools.api,org.eclipse.core.resources,org.eclipse.core.runtime,org.eclipse.jdt.core,org.eclipse.jface.viewers,org.eclipse.swt.widgets,org.osgi.framework,org.osgi.util.function,org.osgi.util.promise,org.osgi.util.tracker"
+       bndtools.core [17]
+  Bundle was not resolved because of a uses constraint violation.
+  org.apache.felix.resolver.reason.ReasonException: Uses constraint violation. Unable to resolve resource org.bndtools.templating.gitrepo [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="org.bndtools.templating.gitrepo"; singleton:="true"] because it is exposed to package 'aQute.service.reporter' from resources aQute.libg [osgi.identity; type="osgi.bundle"; version:Version="7.1.0.202411251545"; osgi.identity="aQute.libg"] and biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.1.0.202411251545"; osgi.identity="biz.aQute.bndlib"] via two dependency chains.
+
+Chain 1:
+  org.bndtools.templating.gitrepo [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="org.bndtools.templating.gitrepo"; singleton:="true"]
+    import: (&(osgi.wiring.package=aQute.service.reporter)(&(version>=1.2.0)(!(version>=2.0.0))))
+     |
+    export: osgi.wiring.package: aQute.service.reporter
+  aQute.libg [osgi.identity; type="osgi.bundle"; version:Version="7.1.0.202411251545"; osgi.identity="aQute.libg"]
+
+Chain 2:
+  org.bndtools.templating.gitrepo [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="org.bndtools.templating.gitrepo"; singleton:="true"]
+    import: (&(osgi.wiring.package=aQute.bnd.build)(&(version>=4.5.0)(!(version>=5.0.0))))
+     |
+    export: osgi.wiring.package: aQute.bnd.build; uses:=aQute.service.reporter
+    export: osgi.wiring.package=aQute.service.reporter
+  biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.1.0.202411251545"; osgi.identity="biz.aQute.bndlib"]
+	at org.eclipse.osgi.container.Module.start(Module.java:495)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel$2.run(ModuleContainer.java:2110)
+	at org.eclipse.osgi.internal.framework.EquinoxContainerAdaptor$1$1.execute(EquinoxContainerAdaptor.java:146)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.incStartLevel(ModuleContainer.java:2101)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.incStartLevel(ModuleContainer.java:2041)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.doContainerStartLevel(ModuleContainer.java:2003)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.dispatchEvent(ModuleContainer.java:1915)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.dispatchEvent(ModuleContainer.java:1)
+	at org.eclipse.osgi.framework.eventmgr.EventManager.dispatchEvent(EventManager.java:230)
+	at org.eclipse.osgi.framework.eventmgr.EventManager$EventThread.run(EventManager.java:341)
+
+!ENTRY org.eclipse.datatools.connectivity.oda.template.ui 4 0 2026-07-08 08:44:57.413
+!MESSAGE FrameworkEvent ERROR
+!STACK 0
+org.osgi.framework.BundleException: Could not resolve module: org.eclipse.datatools.connectivity.oda.template.ui [208]
+  Unresolved requirement: Require-Bundle: org.eclipse.pde.ui
+    -> Bundle-SymbolicName: org.eclipse.pde.ui; bundle-version="3.16.300.v20251118-2241"; singleton:="true"
+       org.eclipse.pde.ui [689]
+         Unresolved requirement: Require-Bundle: org.eclipse.pde.bnd.ui; bundle-version="1.0.0"
+           -> Bundle-SymbolicName: org.eclipse.pde.bnd.ui; bundle-version="1.2.400.v20251104-0748"; singleton:="true"
+              org.eclipse.pde.bnd.ui [676]
+                No resolution report for the bundle.  Bundle was not resolved because of a uses constraint violation.
+  org.apache.felix.resolver.reason.ReasonException: Uses constraint violation. Unable to resolve resource org.eclipse.pde.ui [osgi.identity; type="osgi.bundle"; version:Version="3.16.300.v20251118-2241"; osgi.identity="org.eclipse.pde.ui"; singleton:="true"] because it is exposed to package 'aQute.bnd.build' from resources biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.1.0.202411251545"; osgi.identity="biz.aQute.bndlib"] and biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="biz.aQute.bndlib"] via two dependency chains.
+
+Chain 1:
+  org.eclipse.pde.ui [osgi.identity; type="osgi.bundle"; version:Version="3.16.300.v20251118-2241"; osgi.identity="org.eclipse.pde.ui"; singleton:="true"]
+    import: (&(osgi.wiring.package=aQute.bnd.build)(version>=4.5.0))
+     |
+    export: osgi.wiring.package: aQute.bnd.build
+  biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.1.0.202411251545"; osgi.identity="biz.aQute.bndlib"]
+
+Chain 2:
+  org.eclipse.pde.ui [osgi.identity; type="osgi.bundle"; version:Version="3.16.300.v20251118-2241"; osgi.identity="org.eclipse.pde.ui"; singleton:="true"]
+    import: (&(osgi.wiring.package=biz.aQute.resolve)(&(version>=9.0.0)(!(version>=10.0.0))))
+     |
+    export: osgi.wiring.package=biz.aQute.resolve; uses:=aQute.bnd.build
+  biz.aQute.resolve [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="biz.aQute.resolve"]
+    import: (&(osgi.wiring.package=aQute.bnd.build)(&(version>=4.5.0)(!(version>=5.0.0))))
+     |
+    export: osgi.wiring.package: aQute.bnd.build
+  biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="biz.aQute.bndlib"]
+	at org.eclipse.osgi.container.Module.start(Module.java:495)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel$2.run(ModuleContainer.java:2110)
+	at org.eclipse.osgi.internal.framework.EquinoxContainerAdaptor$1$1.execute(EquinoxContainerAdaptor.java:146)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.incStartLevel(ModuleContainer.java:2101)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.incStartLevel(ModuleContainer.java:2041)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.doContainerStartLevel(ModuleContainer.java:2003)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.dispatchEvent(ModuleContainer.java:1915)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.dispatchEvent(ModuleContainer.java:1)
+	at org.eclipse.osgi.framework.eventmgr.EventManager.dispatchEvent(EventManager.java:230)
+	at org.eclipse.osgi.framework.eventmgr.EventManager$EventThread.run(EventManager.java:341)
+
+!ENTRY org.eclipse.pde.api.tools.ui 4 0 2026-07-08 08:44:58.744
+!MESSAGE FrameworkEvent ERROR
+!STACK 0
+org.osgi.framework.BundleException: Could not resolve module: org.eclipse.pde.api.tools.ui [675]
+  Unresolved requirement: Require-Bundle: org.eclipse.pde.ui; bundle-version="[3.14.200,4.0.0)"
+    -> Bundle-SymbolicName: org.eclipse.pde.ui; bundle-version="3.16.300.v20251118-2241"; singleton:="true"
+       org.eclipse.pde.ui [689]
+         Unresolved requirement: Require-Bundle: org.eclipse.pde.bnd.ui; bundle-version="1.0.0"
+           -> Bundle-SymbolicName: org.eclipse.pde.bnd.ui; bundle-version="1.2.400.v20251104-0748"; singleton:="true"
+              org.eclipse.pde.bnd.ui [676]
+                No resolution report for the bundle.  Bundle was not resolved because of a uses constraint violation.
+  org.apache.felix.resolver.reason.ReasonException: Uses constraint violation. Unable to resolve resource org.eclipse.pde.ui [osgi.identity; type="osgi.bundle"; version:Version="3.16.300.v20251118-2241"; osgi.identity="org.eclipse.pde.ui"; singleton:="true"] because it is exposed to package 'aQute.bnd.build' from resources biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.1.0.202411251545"; osgi.identity="biz.aQute.bndlib"] and biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="biz.aQute.bndlib"] via two dependency chains.
+
+Chain 1:
+  org.eclipse.pde.ui [osgi.identity; type="osgi.bundle"; version:Version="3.16.300.v20251118-2241"; osgi.identity="org.eclipse.pde.ui"; singleton:="true"]
+    import: (&(osgi.wiring.package=aQute.bnd.build)(version>=4.5.0))
+     |
+    export: osgi.wiring.package: aQute.bnd.build
+  biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.1.0.202411251545"; osgi.identity="biz.aQute.bndlib"]
+
+Chain 2:
+  org.eclipse.pde.ui [osgi.identity; type="osgi.bundle"; version:Version="3.16.300.v20251118-2241"; osgi.identity="org.eclipse.pde.ui"; singleton:="true"]
+    import: (&(osgi.wiring.package=biz.aQute.resolve)(&(version>=9.0.0)(!(version>=10.0.0))))
+     |
+    export: osgi.wiring.package=biz.aQute.resolve; uses:=aQute.bnd.build
+  biz.aQute.resolve [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="biz.aQute.resolve"]
+    import: (&(osgi.wiring.package=aQute.bnd.build)(&(version>=4.5.0)(!(version>=5.0.0))))
+     |
+    export: osgi.wiring.package: aQute.bnd.build
+  biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="biz.aQute.bndlib"]
+	at org.eclipse.osgi.container.Module.start(Module.java:495)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel$2.run(ModuleContainer.java:2110)
+	at org.eclipse.osgi.internal.framework.EquinoxContainerAdaptor$1$1.execute(EquinoxContainerAdaptor.java:146)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.incStartLevel(ModuleContainer.java:2101)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.incStartLevel(ModuleContainer.java:2041)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.doContainerStartLevel(ModuleContainer.java:2003)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.dispatchEvent(ModuleContainer.java:1915)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.dispatchEvent(ModuleContainer.java:1)
+	at org.eclipse.osgi.framework.eventmgr.EventManager.dispatchEvent(EventManager.java:230)
+	at org.eclipse.osgi.framework.eventmgr.EventManager$EventThread.run(EventManager.java:341)
+
+!ENTRY org.eclipse.pde.bnd.ui 4 0 2026-07-08 08:44:58.775
+!MESSAGE FrameworkEvent ERROR
+!STACK 0
+org.osgi.framework.BundleException: Could not resolve module: org.eclipse.pde.bnd.ui [676]
+  Bundle was not resolved because of a uses constraint violation.
+  org.apache.felix.resolver.reason.ReasonException: Uses constraint violation. Unable to resolve resource org.eclipse.pde.bnd.ui [osgi.identity; type="osgi.bundle"; version:Version="1.2.400.v20251104-0748"; osgi.identity="org.eclipse.pde.bnd.ui"; singleton:="true"] because it is exposed to package 'aQute.bnd.build' from resources biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.1.0.202411251545"; osgi.identity="biz.aQute.bndlib"] and biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="biz.aQute.bndlib"] via two dependency chains.
+
+Chain 1:
+  org.eclipse.pde.bnd.ui [osgi.identity; type="osgi.bundle"; version:Version="1.2.400.v20251104-0748"; osgi.identity="org.eclipse.pde.bnd.ui"; singleton:="true"]
+    import: (&(osgi.wiring.package=aQute.bnd.build)(version>=4.5.0))
+     |
+    export: osgi.wiring.package: aQute.bnd.build
+  biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.1.0.202411251545"; osgi.identity="biz.aQute.bndlib"]
+
+Chain 2:
+  org.eclipse.pde.bnd.ui [osgi.identity; type="osgi.bundle"; version:Version="1.2.400.v20251104-0748"; osgi.identity="org.eclipse.pde.bnd.ui"; singleton:="true"]
+    import: (&(osgi.wiring.package=aQute.bnd.repository.osgi)(&(version>=1.1.1)(!(version>=2.0.0))))
+     |
+    export: osgi.wiring.package=aQute.bnd.repository.osgi; uses:=aQute.bnd.osgi.repository
+  biz.aQute.repository [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="biz.aQute.repository"]
+    import: (&(osgi.wiring.package=aQute.bnd.osgi.repository)(&(version>=3.1.0)(!(version>=4.0.0))))
+     |
+    export: osgi.wiring.package: aQute.bnd.osgi.repository; uses:=aQute.bnd.build
+    export: osgi.wiring.package=aQute.bnd.build
+  biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="biz.aQute.bndlib"]
+	at org.eclipse.osgi.container.Module.start(Module.java:495)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel$2.run(ModuleContainer.java:2110)
+	at org.eclipse.osgi.internal.framework.EquinoxContainerAdaptor$1$1.execute(EquinoxContainerAdaptor.java:146)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.incStartLevel(ModuleContainer.java:2101)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.incStartLevel(ModuleContainer.java:2041)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.doContainerStartLevel(ModuleContainer.java:2003)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.dispatchEvent(ModuleContainer.java:1915)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.dispatchEvent(ModuleContainer.java:1)
+	at org.eclipse.osgi.framework.eventmgr.EventManager.dispatchEvent(EventManager.java:230)
+	at org.eclipse.osgi.framework.eventmgr.EventManager$EventThread.run(EventManager.java:341)
+
+!ENTRY org.eclipse.pde.ds.annotations 4 0 2026-07-08 08:44:58.898
+!MESSAGE FrameworkEvent ERROR
+!STACK 0
+org.osgi.framework.BundleException: Could not resolve module: org.eclipse.pde.ds.annotations [680]
+  Unresolved requirement: Require-Bundle: org.eclipse.pde.ui; bundle-version="[3.8.0,4.0.0)"
+    -> Bundle-SymbolicName: org.eclipse.pde.ui; bundle-version="3.16.300.v20251118-2241"; singleton:="true"
+       org.eclipse.pde.ui [689]
+         Unresolved requirement: Require-Bundle: org.eclipse.pde.bnd.ui; bundle-version="1.0.0"
+           -> Bundle-SymbolicName: org.eclipse.pde.bnd.ui; bundle-version="1.2.400.v20251104-0748"; singleton:="true"
+              org.eclipse.pde.bnd.ui [676]
+                No resolution report for the bundle.  Bundle was not resolved because of a uses constraint violation.
+  org.apache.felix.resolver.reason.ReasonException: Uses constraint violation. Unable to resolve resource org.eclipse.pde.ui [osgi.identity; type="osgi.bundle"; version:Version="3.16.300.v20251118-2241"; osgi.identity="org.eclipse.pde.ui"; singleton:="true"] because it is exposed to package 'aQute.bnd.build' from resources biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.1.0.202411251545"; osgi.identity="biz.aQute.bndlib"] and biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="biz.aQute.bndlib"] via two dependency chains.
+
+Chain 1:
+  org.eclipse.pde.ui [osgi.identity; type="osgi.bundle"; version:Version="3.16.300.v20251118-2241"; osgi.identity="org.eclipse.pde.ui"; singleton:="true"]
+    import: (&(osgi.wiring.package=aQute.bnd.build)(version>=4.5.0))
+     |
+    export: osgi.wiring.package: aQute.bnd.build
+  biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.1.0.202411251545"; osgi.identity="biz.aQute.bndlib"]
+
+Chain 2:
+  org.eclipse.pde.ui [osgi.identity; type="osgi.bundle"; version:Version="3.16.300.v20251118-2241"; osgi.identity="org.eclipse.pde.ui"; singleton:="true"]
+    import: (&(osgi.wiring.package=biz.aQute.resolve)(&(version>=9.0.0)(!(version>=10.0.0))))
+     |
+    export: osgi.wiring.package=biz.aQute.resolve; uses:=aQute.bnd.build
+  biz.aQute.resolve [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="biz.aQute.resolve"]
+    import: (&(osgi.wiring.package=aQute.bnd.build)(&(version>=4.5.0)(!(version>=5.0.0))))
+     |
+    export: osgi.wiring.package: aQute.bnd.build
+  biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="biz.aQute.bndlib"]
+	at org.eclipse.osgi.container.Module.start(Module.java:495)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel$2.run(ModuleContainer.java:2110)
+	at org.eclipse.osgi.internal.framework.EquinoxContainerAdaptor$1$1.execute(EquinoxContainerAdaptor.java:146)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.incStartLevel(ModuleContainer.java:2101)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.incStartLevel(ModuleContainer.java:2041)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.doContainerStartLevel(ModuleContainer.java:2003)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.dispatchEvent(ModuleContainer.java:1915)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.dispatchEvent(ModuleContainer.java:1)
+	at org.eclipse.osgi.framework.eventmgr.EventManager.dispatchEvent(EventManager.java:230)
+	at org.eclipse.osgi.framework.eventmgr.EventManager$EventThread.run(EventManager.java:341)
+
+!ENTRY org.eclipse.pde.ds.ui 4 0 2026-07-08 08:44:59.004
+!MESSAGE FrameworkEvent ERROR
+!STACK 0
+org.osgi.framework.BundleException: Could not resolve module: org.eclipse.pde.ds.ui [682]
+  Unresolved requirement: Require-Bundle: org.eclipse.pde.ui; bundle-version="[3.15.0,4.0.0)"
+    -> Bundle-SymbolicName: org.eclipse.pde.ui; bundle-version="3.16.300.v20251118-2241"; singleton:="true"
+       org.eclipse.pde.ui [689]
+         Unresolved requirement: Require-Bundle: org.eclipse.pde.bnd.ui; bundle-version="1.0.0"
+           -> Bundle-SymbolicName: org.eclipse.pde.bnd.ui; bundle-version="1.2.400.v20251104-0748"; singleton:="true"
+              org.eclipse.pde.bnd.ui [676]
+                No resolution report for the bundle.  Bundle was not resolved because of a uses constraint violation.
+  org.apache.felix.resolver.reason.ReasonException: Uses constraint violation. Unable to resolve resource org.eclipse.pde.ui [osgi.identity; type="osgi.bundle"; version:Version="3.16.300.v20251118-2241"; osgi.identity="org.eclipse.pde.ui"; singleton:="true"] because it is exposed to package 'aQute.bnd.build' from resources biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.1.0.202411251545"; osgi.identity="biz.aQute.bndlib"] and biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="biz.aQute.bndlib"] via two dependency chains.
+
+Chain 1:
+  org.eclipse.pde.ui [osgi.identity; type="osgi.bundle"; version:Version="3.16.300.v20251118-2241"; osgi.identity="org.eclipse.pde.ui"; singleton:="true"]
+    import: (&(osgi.wiring.package=aQute.bnd.build)(version>=4.5.0))
+     |
+    export: osgi.wiring.package: aQute.bnd.build
+  biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.1.0.202411251545"; osgi.identity="biz.aQute.bndlib"]
+
+Chain 2:
+  org.eclipse.pde.ui [osgi.identity; type="osgi.bundle"; version:Version="3.16.300.v20251118-2241"; osgi.identity="org.eclipse.pde.ui"; singleton:="true"]
+    import: (&(osgi.wiring.package=biz.aQute.resolve)(&(version>=9.0.0)(!(version>=10.0.0))))
+     |
+    export: osgi.wiring.package=biz.aQute.resolve; uses:=aQute.bnd.build
+  biz.aQute.resolve [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="biz.aQute.resolve"]
+    import: (&(osgi.wiring.package=aQute.bnd.build)(&(version>=4.5.0)(!(version>=5.0.0))))
+     |
+    export: osgi.wiring.package: aQute.bnd.build
+  biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="biz.aQute.bndlib"]
+	at org.eclipse.osgi.container.Module.start(Module.java:495)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel$2.run(ModuleContainer.java:2110)
+	at org.eclipse.osgi.internal.framework.EquinoxContainerAdaptor$1$1.execute(EquinoxContainerAdaptor.java:146)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.incStartLevel(ModuleContainer.java:2101)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.incStartLevel(ModuleContainer.java:2041)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.doContainerStartLevel(ModuleContainer.java:2003)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.dispatchEvent(ModuleContainer.java:1915)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.dispatchEvent(ModuleContainer.java:1)
+	at org.eclipse.osgi.framework.eventmgr.EventManager.dispatchEvent(EventManager.java:230)
+	at org.eclipse.osgi.framework.eventmgr.EventManager$EventThread.run(EventManager.java:341)
+
+!ENTRY org.eclipse.pde.genericeditor.extension 4 0 2026-07-08 08:44:59.098
+!MESSAGE FrameworkEvent ERROR
+!STACK 0
+org.osgi.framework.BundleException: Could not resolve module: org.eclipse.pde.genericeditor.extension [683]
+  Unresolved requirement: Require-Bundle: org.eclipse.pde.ui; bundle-version="[3.10.0,4.0.0)"
+    -> Bundle-SymbolicName: org.eclipse.pde.ui; bundle-version="3.16.300.v20251118-2241"; singleton:="true"
+       org.eclipse.pde.ui [689]
+         Unresolved requirement: Require-Bundle: org.eclipse.pde.bnd.ui; bundle-version="1.0.0"
+           -> Bundle-SymbolicName: org.eclipse.pde.bnd.ui; bundle-version="1.2.400.v20251104-0748"; singleton:="true"
+              org.eclipse.pde.bnd.ui [676]
+                No resolution report for the bundle.  Bundle was not resolved because of a uses constraint violation.
+  org.apache.felix.resolver.reason.ReasonException: Uses constraint violation. Unable to resolve resource org.eclipse.pde.ui [osgi.identity; type="osgi.bundle"; version:Version="3.16.300.v20251118-2241"; osgi.identity="org.eclipse.pde.ui"; singleton:="true"] because it is exposed to package 'aQute.bnd.build' from resources biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.1.0.202411251545"; osgi.identity="biz.aQute.bndlib"] and biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="biz.aQute.bndlib"] via two dependency chains.
+
+Chain 1:
+  org.eclipse.pde.ui [osgi.identity; type="osgi.bundle"; version:Version="3.16.300.v20251118-2241"; osgi.identity="org.eclipse.pde.ui"; singleton:="true"]
+    import: (&(osgi.wiring.package=aQute.bnd.build)(version>=4.5.0))
+     |
+    export: osgi.wiring.package: aQute.bnd.build
+  biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.1.0.202411251545"; osgi.identity="biz.aQute.bndlib"]
+
+Chain 2:
+  org.eclipse.pde.ui [osgi.identity; type="osgi.bundle"; version:Version="3.16.300.v20251118-2241"; osgi.identity="org.eclipse.pde.ui"; singleton:="true"]
+    import: (&(osgi.wiring.package=biz.aQute.resolve)(&(version>=9.0.0)(!(version>=10.0.0))))
+     |
+    export: osgi.wiring.package=biz.aQute.resolve; uses:=aQute.bnd.build
+  biz.aQute.resolve [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="biz.aQute.resolve"]
+    import: (&(osgi.wiring.package=aQute.bnd.build)(&(version>=4.5.0)(!(version>=5.0.0))))
+     |
+    export: osgi.wiring.package: aQute.bnd.build
+  biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="biz.aQute.bndlib"]
+	at org.eclipse.osgi.container.Module.start(Module.java:495)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel$2.run(ModuleContainer.java:2110)
+	at org.eclipse.osgi.internal.framework.EquinoxContainerAdaptor$1$1.execute(EquinoxContainerAdaptor.java:146)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.incStartLevel(ModuleContainer.java:2101)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.incStartLevel(ModuleContainer.java:2041)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.doContainerStartLevel(ModuleContainer.java:2003)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.dispatchEvent(ModuleContainer.java:1915)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.dispatchEvent(ModuleContainer.java:1)
+	at org.eclipse.osgi.framework.eventmgr.EventManager.dispatchEvent(EventManager.java:230)
+	at org.eclipse.osgi.framework.eventmgr.EventManager$EventThread.run(EventManager.java:341)
+
+!ENTRY org.eclipse.pde.ua.ui 4 0 2026-07-08 08:44:59.163
+!MESSAGE FrameworkEvent ERROR
+!STACK 0
+org.osgi.framework.BundleException: Could not resolve module: org.eclipse.pde.ua.ui [688]
+  Unresolved requirement: Require-Bundle: org.eclipse.pde.ui; bundle-version="[3.15.0,4.0.0)"
+    -> Bundle-SymbolicName: org.eclipse.pde.ui; bundle-version="3.16.300.v20251118-2241"; singleton:="true"
+       org.eclipse.pde.ui [689]
+         Unresolved requirement: Require-Bundle: org.eclipse.pde.bnd.ui; bundle-version="1.0.0"
+           -> Bundle-SymbolicName: org.eclipse.pde.bnd.ui; bundle-version="1.2.400.v20251104-0748"; singleton:="true"
+              org.eclipse.pde.bnd.ui [676]
+                No resolution report for the bundle.  Bundle was not resolved because of a uses constraint violation.
+  org.apache.felix.resolver.reason.ReasonException: Uses constraint violation. Unable to resolve resource org.eclipse.pde.ui [osgi.identity; type="osgi.bundle"; version:Version="3.16.300.v20251118-2241"; osgi.identity="org.eclipse.pde.ui"; singleton:="true"] because it is exposed to package 'aQute.bnd.build' from resources biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.1.0.202411251545"; osgi.identity="biz.aQute.bndlib"] and biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="biz.aQute.bndlib"] via two dependency chains.
+
+Chain 1:
+  org.eclipse.pde.ui [osgi.identity; type="osgi.bundle"; version:Version="3.16.300.v20251118-2241"; osgi.identity="org.eclipse.pde.ui"; singleton:="true"]
+    import: (&(osgi.wiring.package=aQute.bnd.build)(version>=4.5.0))
+     |
+    export: osgi.wiring.package: aQute.bnd.build
+  biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.1.0.202411251545"; osgi.identity="biz.aQute.bndlib"]
+
+Chain 2:
+  org.eclipse.pde.ui [osgi.identity; type="osgi.bundle"; version:Version="3.16.300.v20251118-2241"; osgi.identity="org.eclipse.pde.ui"; singleton:="true"]
+    import: (&(osgi.wiring.package=biz.aQute.resolve)(&(version>=9.0.0)(!(version>=10.0.0))))
+     |
+    export: osgi.wiring.package=biz.aQute.resolve; uses:=aQute.bnd.build
+  biz.aQute.resolve [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="biz.aQute.resolve"]
+    import: (&(osgi.wiring.package=aQute.bnd.build)(&(version>=4.5.0)(!(version>=5.0.0))))
+     |
+    export: osgi.wiring.package: aQute.bnd.build
+  biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="biz.aQute.bndlib"]
+	at org.eclipse.osgi.container.Module.start(Module.java:495)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel$2.run(ModuleContainer.java:2110)
+	at org.eclipse.osgi.internal.framework.EquinoxContainerAdaptor$1$1.execute(EquinoxContainerAdaptor.java:146)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.incStartLevel(ModuleContainer.java:2101)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.incStartLevel(ModuleContainer.java:2041)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.doContainerStartLevel(ModuleContainer.java:2003)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.dispatchEvent(ModuleContainer.java:1915)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.dispatchEvent(ModuleContainer.java:1)
+	at org.eclipse.osgi.framework.eventmgr.EventManager.dispatchEvent(EventManager.java:230)
+	at org.eclipse.osgi.framework.eventmgr.EventManager$EventThread.run(EventManager.java:341)
+
+!ENTRY org.eclipse.pde.ui 4 0 2026-07-08 08:44:59.209
+!MESSAGE FrameworkEvent ERROR
+!STACK 0
+org.osgi.framework.BundleException: Could not resolve module: org.eclipse.pde.ui [689]
+  Unresolved requirement: Require-Bundle: org.eclipse.pde.bnd.ui; bundle-version="1.0.0"
+    -> Bundle-SymbolicName: org.eclipse.pde.bnd.ui; bundle-version="1.2.400.v20251104-0748"; singleton:="true"
+       org.eclipse.pde.bnd.ui [676]
+         No resolution report for the bundle.  Bundle was not resolved because of a uses constraint violation.
+  org.apache.felix.resolver.reason.ReasonException: Uses constraint violation. Unable to resolve resource org.eclipse.pde.ui [osgi.identity; type="osgi.bundle"; version:Version="3.16.300.v20251118-2241"; osgi.identity="org.eclipse.pde.ui"; singleton:="true"] because it is exposed to package 'aQute.bnd.build' from resources biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.1.0.202411251545"; osgi.identity="biz.aQute.bndlib"] and biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="biz.aQute.bndlib"] via two dependency chains.
+
+Chain 1:
+  org.eclipse.pde.ui [osgi.identity; type="osgi.bundle"; version:Version="3.16.300.v20251118-2241"; osgi.identity="org.eclipse.pde.ui"; singleton:="true"]
+    import: (&(osgi.wiring.package=aQute.bnd.build)(version>=4.5.0))
+     |
+    export: osgi.wiring.package: aQute.bnd.build
+  biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.1.0.202411251545"; osgi.identity="biz.aQute.bndlib"]
+
+Chain 2:
+  org.eclipse.pde.ui [osgi.identity; type="osgi.bundle"; version:Version="3.16.300.v20251118-2241"; osgi.identity="org.eclipse.pde.ui"; singleton:="true"]
+    import: (&(osgi.wiring.package=biz.aQute.resolve)(&(version>=9.0.0)(!(version>=10.0.0))))
+     |
+    export: osgi.wiring.package=biz.aQute.resolve; uses:=aQute.bnd.build
+  biz.aQute.resolve [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="biz.aQute.resolve"]
+    import: (&(osgi.wiring.package=aQute.bnd.build)(&(version>=4.5.0)(!(version>=5.0.0))))
+     |
+    export: osgi.wiring.package: aQute.bnd.build
+  biz.aQute.bndlib [osgi.identity; type="osgi.bundle"; version:Version="7.0.0.202310060912"; osgi.identity="biz.aQute.bndlib"]
+	at org.eclipse.osgi.container.Module.start(Module.java:495)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel$2.run(ModuleContainer.java:2110)
+	at org.eclipse.osgi.internal.framework.EquinoxContainerAdaptor$1$1.execute(EquinoxContainerAdaptor.java:146)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.incStartLevel(ModuleContainer.java:2101)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.incStartLevel(ModuleContainer.java:2041)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.doContainerStartLevel(ModuleContainer.java:2003)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.dispatchEvent(ModuleContainer.java:1915)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.dispatchEvent(ModuleContainer.java:1)
+	at org.eclipse.osgi.framework.eventmgr.EventManager.dispatchEvent(EventManager.java:230)
+	at org.eclipse.osgi.framework.eventmgr.EventManager$EventThread.run(EventManager.java:341)
+
+!ENTRY org.eclipse.jface 4 0 2026-07-08 08:45:10.167
+!MESSAGE /icons/full/eview16/console_view.gif
+!STACK 0
+java.io.FileNotFoundException: /icons/full/eview16/console_view.gif
+	at org.eclipse.osgi.storage.url.bundleentry.Handler.findBundleEntry(Handler.java:55)
+	at org.eclipse.osgi.storage.url.BundleResourceHandler.openConnection(BundleResourceHandler.java:186)
+	at java.base/java.net.URL.openConnection(URL.java:1258)
+	at org.eclipse.core.internal.boot.PlatformURLConnection.connect(PlatformURLConnection.java:117)
+	at org.eclipse.core.internal.boot.PlatformURLConnection.getURLAsLocal(PlatformURLConnection.java:234)
+	at org.eclipse.core.internal.runtime.PlatformURLConverter.toFileURL(PlatformURLConverter.java:38)
+	at org.eclipse.core.runtime.FileLocator.toFileURL(FileLocator.java:277)
+	at org.eclipse.jface.resource.URLImageDescriptor.getFilePath(URLImageDescriptor.java:254)
+	at org.eclipse.jface.resource.URLImageDescriptor.lambda$0(URLImageDescriptor.java:64)
+	at org.eclipse.swt.internal.DPIUtil.lambda$4(DPIUtil.java:363)
+	at org.eclipse.swt.internal.DPIUtil.getElementAtZoom(DPIUtil.java:389)
+	at org.eclipse.swt.internal.DPIUtil.validateAndGetImagePathAtZoom(DPIUtil.java:363)
+	at org.eclipse.swt.graphics.Image$ImageFileNameProviderWrapper.loadImageData(Image.java:2440)
+	at org.eclipse.swt.graphics.Image$BaseImageProviderWrapper.initializeHandleFromSource(Image.java:2416)
+	at org.eclipse.swt.graphics.Image$BaseImageProviderWrapper.lambda$0(Image.java:2397)
+	at java.base/java.util.HashMap.computeIfAbsent(HashMap.java:1228)
+	at org.eclipse.swt.graphics.Image$BaseImageProviderWrapper.newImageData(Image.java:2402)
+	at org.eclipse.swt.graphics.Image$ImageFileNameProviderWrapper.<init>(Image.java:2435)
+	at org.eclipse.swt.graphics.Image.<init>(Image.java:625)
+	at org.eclipse.jface.resource.URLImageDescriptor.createImage(URLImageDescriptor.java:300)
+	at org.eclipse.jface.resource.ImageDescriptor.createResource(ImageDescriptor.java:271)
+	at org.eclipse.jface.resource.DeviceResourceManager.allocate(DeviceResourceManager.java:56)
+	at org.eclipse.jface.resource.AbstractResourceManager.create(AbstractResourceManager.java:92)
+	at org.eclipse.jface.resource.LazyResourceManager.create(LazyResourceManager.java:95)
+	at org.eclipse.jface.resource.LocalResourceManager.allocate(LocalResourceManager.java:71)
+	at org.eclipse.jface.resource.AbstractResourceManager.create(AbstractResourceManager.java:92)
+	at org.eclipse.e4.ui.workbench.renderers.swt.AbstractContributionItem.createImage(AbstractContributionItem.java:165)
+	at org.eclipse.e4.ui.workbench.renderers.swt.AbstractContributionItem.getImage(AbstractContributionItem.java:152)
+	at org.eclipse.e4.ui.workbench.renderers.swt.AbstractContributionItem.updateIcons(AbstractContributionItem.java:194)
+	at org.eclipse.e4.ui.workbench.renderers.swt.AbstractContributionItem.update(AbstractContributionItem.java:125)
+	at org.eclipse.e4.ui.workbench.renderers.swt.AbstractContributionItem.fill(AbstractContributionItem.java:341)
+	at org.eclipse.jface.action.ToolBarManager.update(ToolBarManager.java:358)
+	at org.eclipse.e4.ui.workbench.renderers.swt.ToolBarManagerRenderer.updateWidget(ToolBarManagerRenderer.java:634)
+	at org.eclipse.e4.ui.workbench.renderers.swt.ToolBarManagerRenderer.subscribeUIElementTopicVisible(ToolBarManagerRenderer.java:219)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.eclipse.e4.core.internal.di.MethodRequestor.execute(MethodRequestor.java:58)
+	at org.eclipse.swt.widgets.Synchronizer.syncExec(Synchronizer.java:183)
+	at org.eclipse.ui.internal.UISynchronizer.syncExec(UISynchronizer.java:136)
+	at org.eclipse.swt.widgets.Display.syncExec(Display.java:4896)
+	at org.eclipse.e4.ui.workbench.swt.DisplayUISynchronize.syncExec(DisplayUISynchronize.java:34)
+	at org.eclipse.e4.ui.internal.di.UIEventObjectSupplier$UIEventHandler.handleEvent(UIEventObjectSupplier.java:65)
+	at org.eclipse.equinox.internal.event.EventHandlerWrapper.handleEvent(EventHandlerWrapper.java:206)
+	at org.eclipse.equinox.internal.event.EventHandlerTracker.dispatchEvent(EventHandlerTracker.java:201)
+	at org.eclipse.equinox.internal.event.EventHandlerTracker.dispatchEvent(EventHandlerTracker.java:1)
+	at org.eclipse.osgi.framework.eventmgr.EventManager.dispatchEvent(EventManager.java:230)
+	at org.eclipse.osgi.framework.eventmgr.ListenerQueue.dispatchEventSynchronous(ListenerQueue.java:151)
+	at org.eclipse.equinox.internal.event.EventAdminImpl.dispatchEvent(EventAdminImpl.java:132)
+	at org.eclipse.equinox.internal.event.EventAdminImpl.sendEvent(EventAdminImpl.java:73)
+	at org.eclipse.equinox.internal.event.EventComponent.sendEvent(EventComponent.java:48)
+	at org.eclipse.e4.ui.services.internal.events.EventBroker.send(EventBroker.java:55)
+	at org.eclipse.e4.ui.internal.workbench.UIEventPublisher.notifyChanged(UIEventPublisher.java:61)
+	at org.eclipse.emf.common.notify.impl.BasicNotifierImpl.eNotify(BasicNotifierImpl.java:424)
+	at org.eclipse.e4.ui.model.application.ui.impl.UIElementImpl.setVisible(UIElementImpl.java:365)
+	at org.eclipse.e4.ui.workbench.renderers.swt.ToolBarContributionRecord.updateVisibility(ToolBarContributionRecord.java:79)
+	at org.eclipse.e4.ui.workbench.renderers.swt.ToolBarManagerRenderer$2.changed(ToolBarManagerRenderer.java:517)
+	at org.eclipse.e4.core.internal.contexts.TrackableComputationExt.update(TrackableComputationExt.java:109)
+	at org.eclipse.e4.core.internal.contexts.EclipseContext.runAndTrack(EclipseContext.java:352)
+	at org.eclipse.e4.ui.workbench.renderers.swt.ToolBarManagerRenderer.processAddition(ToolBarManagerRenderer.java:509)
+	at org.eclipse.e4.ui.workbench.renderers.swt.ToolBarManagerRenderer.generateContributions(ToolBarManagerRenderer.java:485)
+	at org.eclipse.e4.ui.workbench.renderers.swt.ToolBarManagerRenderer.processContribution(ToolBarManagerRenderer.java:454)
+	at org.eclipse.e4.ui.workbench.renderers.swt.ToolBarManagerRenderer.createWidget(ToolBarManagerRenderer.java:414)
+	at org.eclipse.e4.ui.internal.workbench.swt.PartRenderingEngine.createWidget(PartRenderingEngine.java:987)
+	at org.eclipse.e4.ui.internal.workbench.swt.PartRenderingEngine.safeCreateGui(PartRenderingEngine.java:658)
+	at org.eclipse.e4.ui.internal.workbench.swt.PartRenderingEngine.safeCreateGui(PartRenderingEngine.java:762)
+	at org.eclipse.e4.ui.internal.workbench.swt.PartRenderingEngine$2.run(PartRenderingEngine.java:726)
+	at org.eclipse.core.runtime.SafeRunner.run(SafeRunner.java:47)
+	at org.eclipse.e4.ui.internal.workbench.swt.PartRenderingEngine.createGui(PartRenderingEngine.java:710)
+	at org.eclipse.e4.ui.internal.workbench.swt.PartRenderingEngine.subscribeChildrenHandler(PartRenderingEngine.java:310)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.eclipse.e4.core.internal.di.MethodRequestor.execute(MethodRequestor.java:58)
+	at org.eclipse.e4.core.di.internal.extensions.EventObjectSupplier$DIEventHandler.handleEvent(EventObjectSupplier.java:92)
+	at org.eclipse.equinox.internal.event.EventHandlerWrapper.handleEvent(EventHandlerWrapper.java:206)
+	at org.eclipse.equinox.internal.event.EventHandlerTracker.dispatchEvent(EventHandlerTracker.java:201)
+	at org.eclipse.equinox.internal.event.EventHandlerTracker.dispatchEvent(EventHandlerTracker.java:1)
+	at org.eclipse.osgi.framework.eventmgr.EventManager.dispatchEvent(EventManager.java:230)
+	at org.eclipse.osgi.framework.eventmgr.ListenerQueue.dispatchEventSynchronous(ListenerQueue.java:151)
+	at org.eclipse.equinox.internal.event.EventAdminImpl.dispatchEvent(EventAdminImpl.java:132)
+	at org.eclipse.equinox.internal.event.EventAdminImpl.sendEvent(EventAdminImpl.java:73)
+	at org.eclipse.equinox.internal.event.EventComponent.sendEvent(EventComponent.java:48)
+	at org.eclipse.e4.ui.services.internal.events.EventBroker.send(EventBroker.java:55)
+	at org.eclipse.e4.ui.internal.workbench.UIEventPublisher.notifyChanged(UIEventPublisher.java:61)
+	at org.eclipse.emf.common.notify.impl.BasicNotifierImpl.eNotify(BasicNotifierImpl.java:424)
+	at org.eclipse.emf.ecore.util.EcoreEList.dispatchNotification(EcoreEList.java:248)
+	at org.eclipse.emf.common.notify.impl.NotifyingListImpl.addUnique(NotifyingListImpl.java:356)
+	at org.eclipse.emf.common.util.AbstractEList.add(AbstractEList.java:340)
+	at org.eclipse.e4.ui.internal.workbench.ContributionsAnalyzer.processAddition(ContributionsAnalyzer.java:428)
+	at org.eclipse.e4.ui.workbench.renderers.swt.TrimBarRenderer.addTrimContributions(TrimBarRenderer.java:142)
+	at org.eclipse.e4.ui.workbench.renderers.swt.TrimBarRenderer.processContents(TrimBarRenderer.java:114)
+	at org.eclipse.e4.ui.internal.workbench.swt.PartRenderingEngine.safeCreateGui(PartRenderingEngine.java:672)
+	at org.eclipse.e4.ui.internal.workbench.swt.PartRenderingEngine$1.run(PartRenderingEngine.java:541)
+	at org.eclipse.core.runtime.SafeRunner.run(SafeRunner.java:47)
+	at org.eclipse.e4.ui.internal.workbench.swt.PartRenderingEngine.createGui(PartRenderingEngine.java:525)
+	at org.eclipse.e4.ui.workbench.renderers.swt.WBWRenderer.processContents(WBWRenderer.java:672)
+	at org.eclipse.e4.ui.internal.workbench.swt.PartRenderingEngine.safeCreateGui(PartRenderingEngine.java:672)
+	at org.eclipse.e4.ui.internal.workbench.swt.PartRenderingEngine.safeCreateGui(PartRenderingEngine.java:762)
+	at org.eclipse.e4.ui.internal.workbench.swt.PartRenderingEngine$2.run(PartRenderingEngine.java:726)
+	at org.eclipse.core.runtime.SafeRunner.run(SafeRunner.java:47)
+	at org.eclipse.e4.ui.internal.workbench.swt.PartRenderingEngine.createGui(PartRenderingEngine.java:710)
+	at org.eclipse.e4.ui.internal.workbench.swt.PartRenderingEngine$5.run(PartRenderingEngine.java:1075)
+	at org.eclipse.core.databinding.observable.Realm.runWithDefault(Realm.java:339)
+	at org.eclipse.e4.ui.internal.workbench.swt.PartRenderingEngine.run(PartRenderingEngine.java:1038)
+	at org.eclipse.e4.ui.internal.workbench.E4Workbench.createAndRunUI(E4Workbench.java:153)
+	at org.eclipse.ui.internal.Workbench.lambda$3(Workbench.java:677)
+	at org.eclipse.core.databinding.observable.Realm.runWithDefault(Realm.java:339)
+	at org.eclipse.ui.internal.Workbench.createAndRunWorkbench(Workbench.java:583)
+	at org.eclipse.ui.PlatformUI.createAndRunWorkbench(PlatformUI.java:173)
+	at org.eclipse.ui.internal.ide.application.IDEApplication.start(IDEApplication.java:185)
+	at org.eclipse.equinox.internal.app.EclipseAppHandle.run(EclipseAppHandle.java:219)
+	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.runApplication(EclipseAppLauncher.java:149)
+	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.start(EclipseAppLauncher.java:115)
+	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:467)
+	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:298)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.eclipse.equinox.launcher.Main.invokeFramework(Main.java:615)
+	at org.eclipse.equinox.launcher.Main.basicRun(Main.java:563)
+	at org.eclipse.equinox.launcher.Main.run(Main.java:1415)
+
+!ENTRY org.eclipse.ui 4 4 2026-07-08 08:45:14.891
+!MESSAGE Referenced part does not exist yet: fast.
+
+!ENTRY org.eclipse.egit.ui 2 0 2026-07-08 08:45:26.121
+!MESSAGE Warning: The environment variable HOME is not set. The following directory will be used to store the Git
+user global configuration and to define the default location to store repositories: 'C:\Users\2505374'. If this is
+not correct please set the HOME environment variable and restart Eclipse. Otherwise Git for Windows and
+EGit might behave differently since they see different configuration options.
+This warning can be switched off on the Team > Git > Confirmations and Warnings preference page.
+
+!ENTRY org.eclipse.buildship.core 2 0 2026-07-08 08:45:26.761
+!MESSAGE Could not load Gradle version information
+!STACK 0
+org.gradle.api.UncheckedIOException: Cannot download published Gradle versions.
+	at org.eclipse.buildship.core.internal.util.gradle.PublishedGradleVersions.downloadVersionInformation(PublishedGradleVersions.java:167)
+	at org.eclipse.buildship.core.internal.util.gradle.PublishedGradleVersions.tryToDownloadAndCacheVersions(PublishedGradleVersions.java:151)
+	at org.eclipse.buildship.core.internal.util.gradle.PublishedGradleVersions.create(PublishedGradleVersions.java:111)
+	at org.eclipse.buildship.core.internal.util.gradle.PublishedGradleVersionsWrapper$LoadVersionsJob.run(PublishedGradleVersionsWrapper.java:73)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+Caused by: javax.net.ssl.SSLHandshakeException: (certificate_unknown) PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+	at java.base/sun.security.ssl.Alert.createSSLException(Alert.java:130)
+	at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:383)
+	at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:326)
+	at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:321)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.checkServerCerts(CertificateMessage.java:1287)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.onConsumeCertificate(CertificateMessage.java:1164)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.consume(CertificateMessage.java:1107)
+	at java.base/sun.security.ssl.SSLHandshake.consume(SSLHandshake.java:393)
+	at java.base/sun.security.ssl.HandshakeContext.dispatch(HandshakeContext.java:477)
+	at java.base/sun.security.ssl.HandshakeContext.dispatch(HandshakeContext.java:448)
+	at java.base/sun.security.ssl.TransportContext.dispatch(TransportContext.java:206)
+	at java.base/sun.security.ssl.SSLTransport.decode(SSLTransport.java:172)
+	at java.base/sun.security.ssl.SSLSocketImpl.decode(SSLSocketImpl.java:1506)
+	at java.base/sun.security.ssl.SSLSocketImpl.readHandshakeRecord(SSLSocketImpl.java:1421)
+	at java.base/sun.security.ssl.SSLSocketImpl.startHandshake(SSLSocketImpl.java:455)
+	at java.base/sun.security.ssl.SSLSocketImpl.startHandshake(SSLSocketImpl.java:426)
+	at java.base/sun.net.www.protocol.https.HttpsClient.afterConnect(HttpsClient.java:586)
+	at java.base/sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:187)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1705)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1629)
+	at java.base/sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:223)
+	at org.eclipse.buildship.core.internal.util.gradle.PublishedGradleVersions.downloadVersionInformation(PublishedGradleVersions.java:164)
+	... 4 more
+Caused by: sun.security.validator.ValidatorException: PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+	at java.base/sun.security.validator.PKIXValidator.doBuild(PKIXValidator.java:388)
+	at java.base/sun.security.validator.PKIXValidator.engineValidate(PKIXValidator.java:271)
+	at java.base/sun.security.validator.Validator.validate(Validator.java:256)
+	at java.base/sun.security.ssl.X509TrustManagerImpl.checkTrusted(X509TrustManagerImpl.java:230)
+	at java.base/sun.security.ssl.X509TrustManagerImpl.checkServerTrusted(X509TrustManagerImpl.java:132)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.checkServerCerts(CertificateMessage.java:1271)
+	... 21 more
+Caused by: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+	at java.base/sun.security.provider.certpath.SunCertPathBuilder.build(SunCertPathBuilder.java:148)
+	at java.base/sun.security.provider.certpath.SunCertPathBuilder.engineBuild(SunCertPathBuilder.java:129)
+	at java.base/java.security.cert.CertPathBuilder.build(CertPathBuilder.java:297)
+	at java.base/sun.security.validator.PKIXValidator.doBuild(PKIXValidator.java:383)
+	... 26 more

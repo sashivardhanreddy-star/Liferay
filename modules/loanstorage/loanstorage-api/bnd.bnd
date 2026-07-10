@@ -1,0 +1,10 @@
+Bundle-Name: loanstorage-api
+Bundle-SymbolicName: loanstorage.api
+Bundle-Version: 1.0.0
+Export-Package:\
+	loanstorage.exception,\
+	loanstorage.model,\
+	loanstorage.service,\
+	loanstorage.service.persistence
+-check: EXPORTS
+-includeresource: META-INF/service.xml=../loanstorage-service/service.xml

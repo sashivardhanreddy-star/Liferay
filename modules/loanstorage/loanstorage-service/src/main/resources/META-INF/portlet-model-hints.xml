@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+
+<model-hints>
+	<model name="loanstorage.model.Loan">
+		<field name="uuid" type="String" />
+		<field name="LoanId" type="long" />
+		<field name="Loanername" type="String" />
+		<field name="phonenumber" type="long" />
+	</model>
+</model-hints>

@@ -1,0 +1,12 @@
+dependencies {
+	api project(":modules:loanstorage:loanstorage-api")
+
+	compileOnly group: "com.liferay.portal", name: "release.dxp.api"
+}
+
+buildService {
+	apiDir = "../loanstorage-api/src/main/java"
+	testDir = "../loanstorage-test/src/testIntegration/java"
+}
+
+group = "loanstorage"

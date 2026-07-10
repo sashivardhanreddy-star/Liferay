@@ -1,0 +1,1 @@
+create index IX_FDA29F0F on LOAN_Loan (uuid_[$COLUMN_LENGTH:75$]);
